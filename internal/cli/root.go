@@ -44,6 +44,7 @@ func NewRootCmd() *cobra.Command {
 	cmd.PersistentFlags().BoolVar(&opts.Debug, "debug", false, "Enable debug logging with trace output")
 
 	cmd.AddCommand(
+		newInitCmd(opts),
 		newPlanCmd(opts),
 		newApplyCmd(opts),
 		newDeleteCmd(opts),
